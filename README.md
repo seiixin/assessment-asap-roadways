@@ -1,79 +1,41 @@
-# Full Stack Assessment Project
+# Customer Portal MVP
 
-This project is a full-stack application built with React (Frontend) and Express/Node.js (Backend), using MySQL as the database.
+A minimal Customer Portal POC using Next.js, Express.js, and MySQL.
 
-## 🚀 Features
+## Prerequisites
+- Node.js (v18+)
+- MySQL Server
 
-*   **Authentication**: Login/Logout functionality (Mock JWT).
-*   **Bookings Management**: View list, details, and files associated with bookings.
-*   **Messaging**: Send messages related to bookings.
-*   **ServiceM8 Integration**: Sync booking status with external ServiceM8 data.
-*   **Database Persistence**: All data is stored in a local MySQL database.
-*   **API Documentation**: Swagger UI integrated.
+## Setup
 
-## 🛠️ Tech Stack
-
-*   **Frontend**: React, Vite, Tailwind CSS, Axios, React Router.
-*   **Backend**: Node.js, Express.js.
-*   **Database**: MySQL, Sequelize ORM.
-*   **Documentation**: Swagger (OpenAPI).
-
-## 📋 Prerequisites
-
-*   Node.js installed.
-*   MySQL Server installed and running (e.g., via XAMPP).
-
-## ⚙️ Installation & Setup
-
-1.  **Install Dependencies**:
+1.  **Install Dependencies**
     ```bash
     npm install
     ```
 
-2.  **Database Configuration**:
-    *   Ensure your MySQL server is running on `localhost` port `3306`.
-    *   Default config assumes user `root` with no password.
-    *   To change credentials, edit `src/config/database.js`.
+2.  **Database Setup**
+    - Ensure MySQL is running on `localhost:3306`.
+    - Default config expects User: `root`, Password: `` (Empty).
+    - To change this, edit `src/config/database.js`.
 
-3.  **Seed Database**:
-    *   Populate the database with initial dummy data.
+3.  **Seed Data**
+    Populate the database with test users and bookings:
     ```bash
     npm run seed
     ```
 
-## 🏃‍♂️ Running the Application
-
-You need to run both the backend server and the frontend development server.
-
-1.  **Start Backend Server**:
-    ```bash
-    npm start
-    ```
-    *   Runs on: `http://localhost:3000`
-    *   Swagger Docs: `http://localhost:3000/api-docs`
-
-2.  **Start Frontend Server**:
-    *   Open a new terminal.
+4.  **Run Application**
+    Start both Frontend (Next.js) and Backend (Express):
     ```bash
     npm run dev
     ```
-    *   Runs on: `http://localhost:5173`
 
-## 🧪 API Documentation
+## Access
+- **Frontend**: [http://localhost:3000](http://localhost:3000)
+- **Backend API**: [http://localhost:5000](http://localhost:5000)
 
-The API is fully documented using Swagger.
-Once the backend is running, visit:
-**[http://localhost:3000/api-docs](http://localhost:3000/api-docs)**
-
-## 📂 Project Structure
-
-*   `src/`: Backend source code (Controllers, Models, Routes).
-*   `resources/js/`: Frontend source code (React Pages, Components).
-*   `resources/css/`: Tailwind CSS configuration.
-*   `seed.js`: Database seeding script.
-
-## 👤 Default Login
-
-You can log in with the seeded user:
-*   **Email**: `user@example.com`
-*   **Phone**: `1234567890`
+## Features
+- **Login**: Use `user@example.com` / `1234567890`.
+- **Bookings**: View list and details.
+- **Messages**: Send messages (persisted to MySQL).
+- **ServiceM8**: Simulates fetching job data from ServiceM8.

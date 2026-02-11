@@ -1,13 +1,17 @@
+'use client';
+
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import { useParams, Link } from 'react-router-dom';
-import Layout from '../../Components/Layout';
+import { useParams } from 'next/navigation';
+import Link from 'next/link';
+import Layout from '../../../components/Layout';
 
 const BookingSync = () => {
   const { id } = useParams();
   const [serviceM8Data, setServiceM8Data] = useState(null);
 
   useEffect(() => {
+    if (!id) return;
     const fetchData = async () => {
       try {
         const response = await axios.get(`/api/serviceM8/bookings/${id}`);
@@ -31,7 +35,7 @@ const BookingSync = () => {
     <Layout>
       <div className="mb-6 flex justify-between items-center">
         <h2 className="text-2xl font-bold text-gray-900">ServiceM8 Booking Sync</h2>
-        <Link to={`/bookings/${id}`} className="text-sm font-medium text-indigo-600 hover:text-indigo-500">
+        <Link href={`/bookings/${id}`} className="text-sm font-medium text-indigo-600 hover:text-indigo-500">
           &larr; Back to Booking
         </Link>
       </div>

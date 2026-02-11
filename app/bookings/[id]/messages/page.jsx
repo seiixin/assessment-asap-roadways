@@ -1,13 +1,15 @@
+'use client';
+
 import React, { useState } from 'react';
 import axios from 'axios';
-import { useParams, useNavigate } from 'react-router-dom';
-import Layout from '../../Components/Layout';
+import { useParams, useRouter } from 'next/navigation';
+import Layout from '../../../../components/Layout';
 
 const BookingMessages = () => {
   const { id } = useParams();
   const [message, setMessage] = useState('');
   const [isSending, setIsSending] = useState(false);
-  const navigate = useNavigate();
+  const router = useRouter();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -15,7 +17,7 @@ const BookingMessages = () => {
     try {
       await axios.post('/api/bookings/messages', { booking_id: id, message });
       alert('Message sent successfully!');
-      navigate(`/bookings/${id}`);
+      router.push(`/bookings/${id}`);
     } catch (error) {
       alert('Failed to send message');
     } finally {

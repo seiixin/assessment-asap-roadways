@@ -1,7 +1,7 @@
 const Booking = require('../models/Booking');
 const Message = require('../models/Message');
 
-const getBookings = async (req, res) => {
+exports.getAllBookings = async (req, res) => {
     try {
         const bookings = await Booking.findAll();
         res.status(200).json(bookings);
@@ -10,10 +10,9 @@ const getBookings = async (req, res) => {
     }
 };
 
-const getBookingById = async (req, res) => {
-    const { id } = req.params;
+exports.getBookingById = async (req, res) => {
     try {
-        const booking = await Booking.findByPk(id);
+        const booking = await Booking.findByPk(req.params.id);
         if (!booking) {
             return res.status(404).json({ message: 'Booking not found' });
         }
@@ -23,40 +22,23 @@ const getBookingById = async (req, res) => {
     }
 };
 
-const sendMessage = async (req, res) => {
-    const { booking_id, message } = req.body;
+exports.sendMessage = async (req, res) => {
     try {
+        const { booking_id, message } = req.body;
         if (!booking_id || !message) {
             return res.status(400).json({ message: 'Booking ID and message are required' });
         }
-        
-        const newMessage = await Message.create({
-            booking_id,
-            message
-        });
-
-        res.status(201).json({ 
-            message: 'Message sent successfully',
-            data: newMessage
-        });
+        const newMessage = await Message.create({ booking_id, message });
+        res.status(201).json({ message: 'Message sent', data: newMessage });
     } catch (error) {
         res.status(500).json({ message: 'Error sending message' });
     }
 };
 
-const getBookingFiles = (req, res) => {
+exports.getFiles = async (req, res) => {
     const { id } = req.params;
-    // Files might still be mock or stored in a separate table. 
-    // Keeping mock for file URLs as we don't have file upload logic yet.
     res.status(200).json([
-        { id: 101, name: 'invoice.pdf', url: `http://example.com/bookings/${id}/invoice.pdf` },
-        { id: 102, name: 'photo.jpg', url: `http://example.com/bookings/${id}/photo.jpg` }
+        { id: 101, name: 'invoice.pdf', url: `http://localhost:5000/files/${id}/invoice.pdf` },
+        { id: 102, name: 'photo.jpg', url: `http://localhost:5000/files/${id}/photo.jpg` }
     ]);
-};
-
-module.exports = {
-    getBookings,
-    getBookingById,
-    sendMessage,
-    getBookingFiles
 };

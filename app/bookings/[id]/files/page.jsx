@@ -1,13 +1,17 @@
+'use client';
+
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import { useParams, Link } from 'react-router-dom';
-import Layout from '../../Components/Layout';
+import { useParams } from 'next/navigation';
+import Link from 'next/link';
+import Layout from '../../../../components/Layout';
 
 const BookingFiles = () => {
   const { id } = useParams();
   const [files, setFiles] = useState([]);
 
   useEffect(() => {
+    if (!id) return;
     const fetchFiles = async () => {
       try {
         const response = await axios.get(`/api/bookings/${id}/files`);
@@ -23,7 +27,7 @@ const BookingFiles = () => {
     <Layout>
       <div className="mb-6 flex justify-between items-center">
         <h2 className="text-2xl font-bold text-gray-900">Files for Booking #{id}</h2>
-        <Link to={`/bookings/${id}`} className="text-indigo-600 hover:text-indigo-500 font-medium">
+        <Link href={`/bookings/${id}`} className="text-indigo-600 hover:text-indigo-500 font-medium">
           &larr; Back to Booking
         </Link>
       </div>

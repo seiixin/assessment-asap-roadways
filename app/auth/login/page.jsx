@@ -1,12 +1,14 @@
+'use client';
+
 import React, { useState } from 'react';
 import axios from 'axios';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 
 const Login = () => {
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const navigate = useNavigate();
+  const router = useRouter();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -14,7 +16,7 @@ const Login = () => {
     try {
       const response = await axios.post('/api/auth/login', { email, phone });
       localStorage.setItem('user', JSON.stringify(response.data.user));
-      navigate('/auth/me');
+      router.push('/auth/me');
     } catch (error) {
       alert('Login failed');
     } finally {

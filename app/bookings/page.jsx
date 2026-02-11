@@ -1,7 +1,9 @@
+'use client';
+
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import { Link } from 'react-router-dom';
-import Layout from '../../Components/Layout';
+import Link from 'next/link';
+import Layout from '../../components/Layout';
 
 const Bookings = () => {
   const [bookings, setBookings] = useState([]);
@@ -69,7 +71,7 @@ const Bookings = () => {
                   </span>
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                  <Link to={`/bookings/${booking.id}`} className="text-indigo-600 hover:text-indigo-900">
+                  <Link href={`/bookings/${booking.id}`} className="text-indigo-600 hover:text-indigo-900">
                     View
                   </Link>
                 </td>

@@ -1,24 +1,26 @@
+'use client';
+
 import React, { useEffect } from 'react';
 import axios from 'axios';
-import { useNavigate } from 'react-router-dom';
-import Layout from '../../Components/Layout';
+import { useRouter } from 'next/navigation';
+import Layout from '../../../components/Layout';
 
 const Logout = () => {
-  const navigate = useNavigate();
+  const router = useRouter();
 
   useEffect(() => {
     const performLogout = async () => {
       try {
         await axios.post('/api/auth/logout');
         localStorage.removeItem('user');
-        navigate('/auth/login');
+        router.push('/auth/login');
       } catch (error) {
         console.error('Logout failed', error);
       }
     };
     
     performLogout();
-  }, [navigate]);
+  }, [router]);
 
   return (
     <Layout>
